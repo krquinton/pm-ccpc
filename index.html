@@ -112,6 +112,76 @@
   .tvimg-box.has img{display:block;}
   .tvimg-box.has span{display:none;}
   .tvimg-box span{color:#9aa49a;font-size:13px;}
+  /* ---- Tab 4 · Playoffs ---- */
+  .po-toolbar{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;padding:14px 16px 2px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:12px;}
+  .po-toolbar select{font-family:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);min-width:160px;}
+  .po-toolbar .seg button{padding:7px 14px;font-size:13.5px;}
+  .po-toolbar .btn{margin-bottom:14px;}
+  .po-bo-row{display:flex;gap:8px;flex-wrap:wrap;}
+  .po-bo{display:flex;align-items:center;gap:6px;background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:3px 4px 3px 10px;font-size:12.5px;font-weight:700;}
+  .po-bo select{min-width:0;border:none;background:var(--surface);padding:4px 6px;font-size:12.5px;font-weight:600;}
+  .po-meta{font-size:12.5px;color:var(--muted);margin:0 0 14px 2px;}
+  .po-meta b{color:var(--text);}
+  .po-wrap{overflow-x:auto;padding-bottom:10px;}
+  .po-bracket{display:flex;align-items:stretch;min-width:max-content;margin:0 auto;}
+  .po-half{display:flex;}
+  .po-half.right{flex-direction:row-reverse;}
+  .po-col{display:flex;flex-direction:column;width:256px;}
+  .po-colhead{text-align:center;font-family:'Baloo 2';font-weight:700;font-size:15px;color:var(--text);padding-bottom:4px;}
+  .po-colhead small{display:block;font-family:Inter;font-weight:600;font-size:11px;color:var(--muted);margin-top:-3px;}
+  .po-colbody{flex:1;display:flex;flex-direction:column;justify-content:space-around;}
+  .po-pair{position:relative;display:flex;flex-direction:column;justify-content:space-around;flex:1;}
+  .po-sw{flex:1;display:flex;align-items:center;padding:8px 22px;position:relative;}
+  .po-half .po-sw::after,.po-half .inner .po-sw::before{content:"";position:absolute;top:50%;width:22px;border-top:2px solid var(--border);}
+  .po-half.left .po-sw::after{right:0;} .po-half.right .po-sw::after{left:0;}
+  .po-half.left .inner .po-sw::before{left:0;} .po-half.right .inner .po-sw::before{right:0;}
+  .po-pair::after{content:"";position:absolute;top:25%;bottom:25%;}
+  .po-half.left .po-pair::after{right:0;border-right:2px solid var(--border);}
+  .po-half.right .po-pair::after{left:0;border-left:2px solid var(--border);}
+  .po-pair.single::after{display:none;}
+  .po-center{display:flex;flex-direction:column;justify-content:center;align-items:center;width:270px;position:relative;}
+  .po-center::before,.po-center::after{content:"";position:absolute;top:50%;width:22px;border-top:2px solid var(--border);}
+  .po-center::before{left:0;} .po-center::after{right:0;}
+  .po-center .po-sw{flex:none;width:100%;padding:0 22px;}
+  .po-final-title{font-family:'Baloo 2';font-weight:800;font-size:22px;}
+  .po-match{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:11px;box-shadow:var(--shadow);overflow:hidden;font-size:13px;}
+  .po-match.final{border:2px solid var(--gold);}
+  .po-mhead{display:flex;justify-content:space-between;align-items:center;padding:5px 9px;background:var(--surface-2);border-bottom:1px solid var(--border);font-size:11px;font-weight:700;color:var(--muted);}
+  .po-badge{font-size:10.5px;font-weight:700;border-radius:20px;padding:2px 8px;}
+  .po-badge.wait{background:var(--surface);color:var(--muted);border:1px solid var(--border);}
+  .po-badge.ready{background:rgba(79,157,45,.15);color:var(--gold);}
+  .po-badge.queue{background:rgba(57,146,185,.15);color:var(--blue);}
+  .po-badge.play{background:rgba(255,102,0,.15);color:var(--orange);}
+  .po-badge.done{background:var(--navy);color:#fff;}
+  .po-badge.bye{background:rgba(124,77,206,.14);color:#7c4dce;}
+  .po-side{display:flex;align-items:center;gap:6px;padding:7px 9px;min-height:42px;border-bottom:1px solid var(--border);}
+  .po-names{flex:1;line-height:1.25;font-weight:600;min-width:0;}
+  .po-names .p2{display:block;}
+  .po-score{display:flex;gap:3px;}
+  .po-score span{min-width:22px;text-align:center;font-weight:700;background:var(--surface-2);border-radius:5px;padding:1px 3px;font-size:12px;}
+  .po-score span.w{background:rgba(79,157,45,.18);color:var(--gold);}
+  .po-side.win .po-names{color:var(--gold);}
+  .po-side.lose .po-names{color:var(--muted);text-decoration:line-through;}
+  .po-side.empty .po-names{color:var(--muted);font-weight:500;font-style:italic;}
+  .po-bye{color:#7c4dce;}
+  .po-assign{border:1.5px dashed var(--border);background:transparent;border-radius:7px;padding:5px 8px;color:var(--blue);font-weight:600;font-size:12px;cursor:pointer;width:100%;text-align:left;font-family:inherit;font-style:normal;}
+  .po-assign:hover{border-color:var(--blue);}
+  .po-assign.filled{border-color:transparent;color:var(--text);padding:0;}
+  .po-assign.filled:hover{text-decoration:underline dotted;}
+  .po-mfoot{display:flex;gap:6px;align-items:center;justify-content:space-between;padding:6px 9px;background:var(--surface-2);}
+  .po-info{font-size:11px;color:var(--muted);font-weight:600;}
+  .po-mfoot .po-gen{padding:5px 10px;font-size:11.5px;border-radius:7px;white-space:nowrap;}
+  .po-link{font-size:11px;color:var(--muted);background:none;border:none;cursor:pointer;font-weight:700;text-decoration:underline;padding:0;font-family:inherit;}
+  .po-champ{margin-top:22px;text-align:center;}
+  .po-champ h3{margin:0 0 6px;font-size:16px;}
+  .po-champbox{min-width:210px;border:2px solid var(--gold);border-radius:11px;padding:10px 14px;font-weight:700;}
+  .po-champbox.empty{color:var(--muted);font-weight:500;font-style:italic;border-style:dashed;}
+  .po-pick-list{max-height:52vh;overflow:auto;margin:10px 0 0;border-top:1px solid var(--border);}
+  .po-pitem{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px solid var(--border);font-size:14px;cursor:pointer;}
+  .po-pitem:hover{background:var(--surface-2);}
+  .po-pitem .po-dupr{margin-left:auto;font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;}
+  .po-pitem.used{opacity:.45;cursor:not-allowed;}
+  .po-tag{display:inline-block;font-size:10.5px;font-weight:800;color:#5a4300;background:#ffd25a;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px;}
   .panel{display:none;}
   .panel.active{display:block;}
 
@@ -501,10 +571,11 @@
   <button data-tab="participants" class="active">1 · Participants</button>
   <button data-tab="matchups">2 · Match Suggestions</button>
   <button data-tab="queue">3 · Queue &amp; Courts</button>
-  <button data-tab="leaderboard">4 · Leaderboard</button>
-  <button data-tab="sponsors">5 · Sponsors</button>
-  <button data-tab="mobile">6 · Mobile Companion</button>
-  <button data-tab="obs">7 · OBS Overlay</button>
+  <button data-tab="playoffs">4 · Playoffs</button>
+  <button data-tab="leaderboard">5 · Leaderboard</button>
+  <button data-tab="sponsors">6 · Sponsors</button>
+  <button data-tab="mobile">7 · Mobile Companion</button>
+  <button data-tab="obs">8 · OBS Overlay</button>
   <button data-tab="logs">Logs</button>
 </nav>
 
@@ -539,6 +610,8 @@
     </div>
     <div class="queue-list" id="queueList"></div>
   </section>
+
+  <section class="panel" id="panel-playoffs"><div id="poHost"></div></section>
 
   <section class="panel" id="panel-leaderboard">
     <div class="bucket-card" style="margin-bottom:18px;">
@@ -648,7 +721,7 @@
       <div class="sp-stack">
         <div class="bucket-card sp-card">
           <h3>OBS Overlay</h3>
-          <div class="helper sp-sub">Make a link for one court and add it in OBS as a Browser Source (1920 × 1080). Scores come from the umpire app (Tab 6).</div>
+          <div class="helper sp-sub">Make a link for one court and add it in OBS as a Browser Source (1920 × 1080). Scores come from the umpire app (Tab 7).</div>
           <div class="field"><label>Court</label><div class="obs-chips" id="obsCourts"></div></div>
           <div class="mc-link"><code id="obsLink"></code><button type="button" class="btn btn-ghost btn-sm" id="btnObsCopy">Copy link</button><a class="btn btn-ghost btn-sm" id="btnObsOpen" target="_blank" rel="noopener">Open</a></div>
           <div class="helper" style="margin:10px 0 0;">In OBS: Sources → + → Browser → paste the link → Width 1920, Height 1080.</div>
@@ -1033,6 +1106,17 @@
 </div>
 
 <div class="stat-tooltip" id="statTooltip"></div>
+<!-- Playoffs: assign a first-round slot -->
+<div class="overlay" id="poPickOverlay"><div class="modal">
+  <h2 id="poPickTitle">Assign</h2><div class="modal-sub" id="poPickSub"></div>
+  <input type="search" id="poPickSearch" placeholder="Search…" style="width:100%;padding:9px 11px;border:1px solid var(--border);border-radius:9px;font-family:inherit;font-size:14px;background:var(--surface);color:var(--text);">
+  <div class="po-pick-list" id="poPickList"></div>
+  <div class="error-text" id="errPoPick"></div>
+  <div class="modal-actions" style="justify-content:space-between;flex-wrap:wrap;">
+    <span style="display:flex;gap:8px;"><button class="btn btn-ghost btn-sm" id="btnPoPickBye">Set as BYE</button><button class="btn btn-ghost btn-sm" id="btnPoPickClear">Clear slot</button></span>
+    <span style="display:flex;gap:8px;"><button class="btn btn-ghost" id="btnPoPickCancel">Cancel</button><button class="btn btn-primary" id="btnPoPickSave">Assign</button></span>
+  </div>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -1280,6 +1364,7 @@ db.collection('pkl-queue-buckets').onSnapshot(snap => {
       winPoints: Math.max(1, Math.floor(Number(x.winPoints)) || 1) };
   }).sort((a,b) => a.order - b.order || a.createdAtMs - b.createdAtMs);
   bucketsLoaded = true;
+  try { renderPlayoffs(); } catch (e) {}
   Object.keys(suggestionState).forEach(k => { if (!BUCKETS.some(b => b.key === k)) delete suggestionState[k]; });
   renderParticipants();
   renderMatchupBuckets();
@@ -1296,6 +1381,7 @@ db.collection('pkl-queue-buckets').onSnapshot(snap => {
 
 db.collection('pkl-queue-participants').onSnapshot(snap => {
   participants = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+  try { renderPlayoffs(); } catch (e) {}
   computeDuplicates();
   renderParticipants();
   updateMatchupPoolCounts();
@@ -1305,6 +1391,7 @@ db.collection('pkl-queue-participants').onSnapshot(snap => {
 
 db.collection('pkl-queue-matches').onSnapshot(snap => {
   queueMatches = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+  try { renderPlayoffs(); } catch (e) { /* Playoffs not ready yet */ }
   renderCourts();
   renderQueueList();
   renderParticipants();
@@ -1375,6 +1462,7 @@ db.collection('pkl-queue-sessions').orderBy('createdAt','desc').onSnapshot(snap 
 
 db.collection('pkl-queue-session').doc('state').onSnapshot(doc => {
   sessionState = doc.exists ? doc.data() : {};
+  try { renderPlayoffs(); } catch (e) {}
   scheduleBattleSync();
   const cc = Number(sessionState.courtCount);
   const newCourts = (cc >= 1 && cc <= MAX_COURTS) ? Math.floor(cc) : 4;
@@ -2789,7 +2877,9 @@ function queueMatchesBatch(items, onFail){
   items.forEach(it => {
     const ids = [...it.team1, ...it.team2].map(p => p.id);
     const key = it.bucketKey + '|' + [...ids].sort().join('|');
-    if (seen.has(key) || findDuplicateMatch(it.bucketKey, new Set(ids), null)) { results.push({ ok:false, error:'This exact matchup is already queued.' }); return; }
+    /* playoff games skip the "same matchup already queued" check: the bracket decides who plays (and keeps one game per match in the queue) */
+    const isPo = !!(it.extra && it.extra.playoff);
+    if (seen.has(key) || (!isPo && findDuplicateMatch(it.bucketKey, new Set(ids), null))) { results.push({ ok:false, error:'This exact matchup is already queued.' }); return; }
     seen.add(key); results.push({ ok:true, item: it });
   });
   if (!results.some(r => r.ok)) return { results, commit: null };
@@ -2806,8 +2896,10 @@ function queueMatchesBatch(items, onFail){
     if (team2.length === 2) bump(partnerInc, team2[0].id, team2[1].id);
     for (const p of team1) for (const q of team2) bump(opponentInc, p.id, q.id);
     [...team1, ...team2].forEach(p => players.set(p.id, p));
-    batch.set(db.collection('pkl-queue-matches').doc(), { matchId: r.matchId, bucket: bucketKey, ...(poolIdOf(team1[0]) ? { pool: poolIdOf(team1[0]) } : {}), team1: snapshotArr(team1), team2: snapshotArr(team2),
-      status:'waiting', court:null, startedAt:null, order: nextQueueOrder(), createdAt: FV.serverTimestamp() });
+    const mref = db.collection('pkl-queue-matches').doc();
+    batch.set(mref, { matchId: r.matchId, bucket: bucketKey, ...(poolIdOf(team1[0]) ? { pool: poolIdOf(team1[0]) } : {}), team1: snapshotArr(team1), team2: snapshotArr(team2),
+      status:'waiting', court:null, startedAt:null, order: nextQueueOrder(), createdAt: FV.serverTimestamp(), ...(r.item.extra || {}) });
+    if (r.item.also) r.item.also(batch, mref);   // e.g. Playoffs saves which queue match belongs to the bracket, in the same batch
   });
   players.forEach(p => {
     const lp = participantOf(p) || p;                       // LIVE participant, so the elapsed time is right
@@ -2825,8 +2917,8 @@ function queueMatchesBatch(items, onFail){
   commit.catch(err => { showToast('Could not save to the server: ' + err.message, true); if (onFail) onFail(err); });
   return { results, commit };
 }
-function commitMatchToQueue(bucketKey, team1, team2, onFail){
-  const { results } = queueMatchesBatch([{ bucketKey, team1, team2 }], onFail);
+function commitMatchToQueue(bucketKey, team1, team2, onFail, opts){
+  const { results } = queueMatchesBatch([{ bucketKey, team1, team2, ...(opts || {}) }], onFail);
   if (!results[0].ok) throw new Error(results[0].error);
   return results[0].matchId;
 }
@@ -2915,7 +3007,7 @@ function renderCourts(){
       const t1=m.team1.map(p=>p.name).join(' & '), t2=m.team2.map(p=>p.name).join(' & ');
       html += `<div class="court-card assigned" data-court="${c}">
         <div class="court-title"><h3>Court ${c}</h3><span class="court-status assigned">Not started</span></div>
-        <div class="court-match"><div class="mid">${m.matchId} · ${bucketLabelHtml(m.bucket)}${poolTagHtml(m.bucket, matchPoolId(m))}</div>
+        <div class="court-match"><div class="mid">${m.matchId} · ${bucketLabelHtml(m.bucket)}${poolTagHtml(m.bucket, matchPoolId(m))}${playoffTagHtml(m)}</div>
           <div class="teams">${escapeHtml(t1)} <span style="color:var(--muted);font-weight:400;">vs</span> ${escapeHtml(t2)}</div></div>
         <div class="gt-slot" data-mid="${m.id}"></div>
         <div class="row-actions" style="margin-bottom:8px;">
@@ -2928,7 +3020,7 @@ function renderCourts(){
       const t1=m.team1.map(p=>p.name).join(' & '), t2=m.team2.map(p=>p.name).join(' & ');
       html += `<div class="court-card busy" data-court="${c}">
         <div class="court-title"><h3>Court ${c}<span class="live-chip" data-mid="${m.id}" hidden></span></h3><span class="court-status busy">In progress</span></div>
-        <div class="court-match"><div class="mid">${m.matchId} · ${bucketLabelHtml(m.bucket)}${poolTagHtml(m.bucket, matchPoolId(m))}</div>
+        <div class="court-match"><div class="mid">${m.matchId} · ${bucketLabelHtml(m.bucket)}${poolTagHtml(m.bucket, matchPoolId(m))}${playoffTagHtml(m)}</div>
           <div class="teams">${escapeHtml(t1)} <span style="color:var(--muted);font-weight:400;">vs</span> ${escapeHtml(t2)}</div></div>
         <div class="court-timer timer" data-started="${m.startedAt}" data-mid="${m.id}">00:00</div>
         <div class="row-actions">
@@ -3095,7 +3187,7 @@ function renderQueueList(){
       <div class="qteams">${teamWithWaitHtml(m.team1)}
         <span style="color:var(--muted);font-weight:400;"> vs </span>${teamWithWaitHtml(m.team2)}
         ${m.status==='onhold' ? '<span class="badge hold" style="margin-left:8px;">On hold</span>' : ''}</div>
-      <div class="qmeta">${bucketLabelHtml(m.bucket)}${poolTagHtml(m.bucket, matchPoolId(m))}</div>
+      <div class="qmeta">${bucketLabelHtml(m.bucket)}${poolTagHtml(m.bucket, matchPoolId(m))}${playoffTagHtml(m)}</div>
       <div class="row-actions">
         <button class="btn-icon" title="Edit teams" onclick="openEditQueueModal('${m.id}')">✎</button>
         <button class="btn-icon" title="Replace player" onclick="openReplaceModal('${m.id}')">🔁</button>
@@ -3595,7 +3687,7 @@ function scheduleBattleSync(){
     try { await displayRef.set({ meet: want ? { ...want, updatedAt: Date.now() } : null }, { merge:true }); } catch (e) { /* best effort */ }
   }, 900);
 }
-displayRef.onSnapshot(doc => { displaySettings = doc.exists ? doc.data() : {}; displayLoaded = true; updateDisplayControls(); scheduleBattleSync(); updateGameTimerButton(); if (typeof renderCourts === 'function') renderCourts(); try { renderObs(); } catch (e) {} }, err => showToast('TV settings sync error: ' + err.message, true));
+displayRef.onSnapshot(doc => { displaySettings = doc.exists ? doc.data() : {}; displayLoaded = true; updateDisplayControls(); try { renderPlayoffs(); schedulePlayoffTvSync(); } catch (e) {} scheduleBattleSync(); updateGameTimerButton(); if (typeof renderCourts === 'function') renderCourts(); try { renderObs(); } catch (e) {} }, err => showToast('TV settings sync error: ' + err.message, true));
 /* ================= Tab 7 · OBS Overlay ================= */
 let obsCourt = Number(localStorage.getItem('pkl-obs-court')) || 1;
 function obsCfg(){ return Object.assign({ bg:'transparent', colorA:'#1f6fd6', colorB:'#e5484d', pos:'bl' }, displaySettings.obs || {}); }
@@ -4304,7 +4396,7 @@ async function finishMatch(m, score1, score2){
   const logRef = db.collection('pkl-queue-logs').doc();
   batch.set(logRef, {
     matchId: m.matchId, bucket: m.bucket, bucketName: bucketLabel(m.bucket), pool: matchPoolId(m) || null, poolName: poolNameOf(m.bucket, matchPoolId(m)) || '', team1: m.team1, team2: m.team2,
-    winner, score1, score2, court: m.court,
+    winner, score1, score2, court: m.court, ...(m.playoff ? { playoff: m.playoff } : {}),
     startedAt: m.startedAt || null, endedAt, durationSeconds: duration,
     sessionId: sessionState.currentSessionId || null, sessionName: sessionState.currentSessionName || '', sessionDate: sessionState.currentSessionDate || '',
     completedAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -4313,12 +4405,353 @@ async function finishMatch(m, score1, score2){
   [...m.team1, ...m.team2].forEach(p => { batch.update(db.collection('pkl-queue-participants').doc(p.participantId), releaseUpdate(p.participantId, m.id)); });
   await batch.commit();
   clearUmpireDoc(m);
+  let poInfo = null;
+  if (m.playoff && m.playoff.bucket) {
+    try { poInfo = await poRecordResult(m, score1, score2); }
+    catch (err) { showToast('Result saved, but the Playoffs bracket could not be updated: ' + err.message, true); }
+  }
   await db.collection('pkl-queue-events').add({
-    type:'winner', matchId: m.matchId, bucket: m.bucket, court: m.court,
+    type:'winner', matchId: m.matchId, bucket: m.bucket, court: m.court, ...(poInfo ? { playoff: { ...poInfo, bucketName: bucketLabel(m.bucket) } } : {}),
     team1: m.team1.map(p=>p.name), team2: m.team2.map(p=>p.name), winner, score1, score2,
     createdAt: firebase.firestore.FieldValue.serverTimestamp()
   });
 }
+
+/* ================= Tab 4 · Playoffs =================
+   One bracket per category, stored in pkl-playoffs/{bucketKey} for the current session.
+   matches: { 'round-index': { a, b, games:[{s1,s2,matchId}], winner:'a'|'b'|null, bye, queueDocId } }
+   A slot is { players:[snapshot] } or { bye:true }. Side a plays as team1, side b as team2.
+   "Generate" puts one game into Queue & Courts (with a playoff tag); finishMatch() records the result here
+   and moves the winner on once the series is won. */
+const PO_ROUNDS = { 16:['Round of 16','Quarterfinals','Semifinals','Final'], 8:['Quarterfinals','Semifinals','Final'], 4:['Semifinals','Final'] };
+const PO_SHORT = { 'Round of 16':'R16', 'Quarterfinals':'QF', 'Semifinals':'SF', 'Final':'F' };
+const PO_ONE = { 'Round of 16':'Round of 16', 'Quarterfinals':'Quarterfinal', 'Semifinals':'Semifinal', 'Final':'Final' };
+let poDocs = {}, poLoaded = false, poBucketSel = localStorage.getItem('pkl-po-bucket') || '', poDraftSize = 8, poPick = null, poPickSel = [], poTvTimer = null;
+const poRef = bk => db.collection('pkl-playoffs').doc(bk);
+const poClone = o => JSON.parse(JSON.stringify(o));
+
+db.collection('pkl-playoffs').onSnapshot(snap => {
+  poDocs = {}; snap.forEach(d => { poDocs[d.id] = d.data(); }); poLoaded = true;
+  renderPlayoffs(); schedulePlayoffTvSync();
+}, err => showToast('Playoffs sync error: ' + err.message, true));
+
+function poCode(size, r, i){ const c = PO_SHORT[PO_ROUNDS[size][r]]; return c === 'F' ? 'Final' : c + (c === 'R16' ? '-' : '') + (i + 1); }
+function poLabel(size, r, i){ const n = PO_ROUNDS[size][r]; return n === 'Final' ? 'Final' : `${PO_ONE[n]} ${i + 1}`; }
+function poBlank(bk, size){
+  const names = PO_ROUNDS[size], matches = {};
+  names.forEach((n, r) => { for (let i = 0; i < size / 2 ** (r + 1); i++) matches[r + '-' + i] = { a:null, b:null, games:[], winner:null, bye:false, queueDocId:null }; });
+  return { bucket: bk, size, bestOf: names.map(n => n === 'Final' ? 3 : 1), matches, sessionId: sessionState.currentSessionId || null, updatedAt: Date.now() };
+}
+/* the saved bracket for this category, only if it belongs to the current session */
+function poSaved(bk){ const d = poDocs[bk]; return d && (d.sessionId || null) === (sessionState.currentSessionId || null) && PO_ROUNDS[d.size] ? d : null; }
+function poState(bk){ return poSaved(bk) || poBlank(bk, poDraftSize); }
+function poWins(m, k){ return (m.games || []).filter(g => k === 'a' ? g.s1 > g.s2 : g.s2 > g.s1).length; }
+function poNeed(st, r){ return Math.ceil((st.bestOf[r] || 1) / 2); }
+function poQueued(m){ return m && m.queueDocId ? queueMatches.find(x => x.id === m.queueDocId && QUEUE_MATCH_STATUSES.includes(x.status)) || null : null; }
+function poStarted(m){ return !!(m && ((m.games || []).length || poQueued(m))); }
+function poAdvance(st, r, i){
+  const last = PO_ROUNDS[st.size].length - 1;
+  if (r >= last) return;
+  const m = st.matches[r + '-' + i], n = st.matches[(r + 1) + '-' + (i >> 1)], k = i % 2 ? 'b' : 'a';
+  n[k] = m.winner ? { players: m[m.winner].players } : null;
+  poAutoBye(st, r + 1, i >> 1);
+}
+function poAutoBye(st, r, i){
+  const m = st.matches[r + '-' + i];
+  if (!m.a || !m.b || m.winner || (m.a.bye && m.b.bye) || !(m.a.bye || m.b.bye)) return;
+  m.winner = m.a.bye ? 'b' : 'a'; m.bye = true; poAdvance(st, r, i);
+}
+/* take a decided match back: clears the winner from the next round (only if that match hasn't started) */
+function poUnwind(st, r, i){
+  const last = PO_ROUNDS[st.size].length - 1, m = st.matches[r + '-' + i];
+  if (r < last){
+    const n = st.matches[(r + 1) + '-' + (i >> 1)];
+    if (poStarted(n) || n.winner && !n.bye) return false;
+    if (n.winner && n.bye && !poUnwind(st, r + 1, i >> 1)) return false;
+    n.winner = null; n.bye = false; n[i % 2 ? 'b' : 'a'] = null;
+  }
+  m.winner = null; m.bye = false; m.games = [];
+  return true;
+}
+async function poSave(st){ st.updatedAt = Date.now(); await poRef(st.bucket).set(st); }
+
+function poCurBucket(){
+  const ok = BUCKETS.filter(b => b.mode !== 'battle');
+  if (!ok.some(b => b.key === poBucketSel)) poBucketSel = (ok[0] || {}).key || '';
+  return BUCKETS.find(b => b.key === poBucketSel) || null;
+}
+function poPerSide(b){ return b.size === 4 ? 2 : 1; }   // doubles, mixed, fixed: 2 players a side
+function poShownOnTv(){ const p = displaySettings && displaySettings.playoffs; return !!(p && p.show); }
+
+function renderPlayoffs(){
+  const host = document.getElementById('poHost');
+  if (!host) return;
+  const b = poCurBucket();
+  if (!b){ host.innerHTML = `<div class="bucket-card" style="padding:24px;color:var(--muted);">Add a category in Participants first.</div>`; return; }
+  const st = poState(b.key), names = PO_ROUNDS[st.size], nR = names.length, saved = !!poSaved(b.key);
+  const anyStarted = Object.values(st.matches).some(m => m.a || m.b);
+  const count = participants.filter(p => p.bucket === b.key).length;
+  const tv = displaySettings.playoffs || {}, tvHere = poShownOnTv() && tv.bucket === b.key;
+  const sel = BUCKETS.filter(x => x.mode !== 'battle').map(x => `<option value="${x.key}" ${x.key === b.key ? 'selected' : ''}>${escapeHtml(x.label)}</option>`).join('');
+  const bo = names.map((n, r) => {
+    const locked = Object.entries(st.matches).some(([k, m]) => Number(k.split('-')[0]) === r && poStarted(m));
+    return `<span class="po-bo" title="${locked ? 'This round has started' : ''}">${PO_SHORT[n]}<select data-r="${r}" ${locked ? 'disabled' : ''}>${[1,3,5].map(v => `<option value="${v}" ${st.bestOf[r] === v ? 'selected' : ''}>Best of ${v}</option>`).join('')}</select></span>`;
+  }).join('');
+  const half = side => {
+    let h = `<div class="po-half ${side}">`;
+    for (let r = 0; r < nR - 1; r++){
+      const cnt = st.size / 2 ** (r + 1) / 2, start = side === 'left' ? 0 : cnt;
+      h += `<div class="po-col ${r ? 'inner' : ''}"><div class="po-colhead">${names[r]}<small>Best of ${st.bestOf[r]}</small></div><div class="po-colbody">`;
+      for (let p = 0; p < cnt; p += 2){
+        h += `<div class="po-pair ${cnt - p < 2 ? 'single' : ''}">`;
+        for (let j = p; j < Math.min(p + 2, cnt); j++) h += `<div class="po-sw">${poCard(st, b, r, start + j)}</div>`;
+        h += `</div>`;
+      }
+      h += `</div></div>`;
+    }
+    return h + `</div>`;
+  };
+  const f = st.matches[(nR - 1) + '-0'], champ = f.winner ? poNames(f[f.winner]) : '';
+  host.innerHTML = `
+    <div class="po-toolbar">
+      <div class="field"><label for="poBucket">Category</label><select id="poBucket">${sel}</select></div>
+      <div class="field"><label>Bracket size</label><div class="seg" id="poSize">${[16,8,4].map(n => `<button data-n="${n}" class="${st.size === n ? 'on' : ''}">${n}</button>`).join('')}</div></div>
+      <div class="field"><label>Format per round</label><div class="po-bo-row" id="poBo">${bo}</div></div>
+      <div style="flex:1"></div>
+      <button class="btn btn-ghost btn-sm" id="poTv">${tvHere ? '📺 Hide bracket on TV' : (poShownOnTv() ? '📺 Show this bracket on TV' : '📺 Show bracket on TV')}</button>
+      <button class="btn btn-ghost btn-sm" id="poReset" ${saved ? '' : 'disabled'}>↺ Reset bracket</button>
+    </div>
+    <div class="po-meta"><b>${escapeHtml(b.label)}</b> · ${({ singles:'Singles', doubles:'Doubles', fixed:'Doubles - Fixed Partner', mixed:'Mixed Doubles', team:'Team' })[b.mode] || b.mode} · ${count} ${b.mode === 'team' ? 'team' : 'player'}${count === 1 ? '' : 's'} in this category · ${st.size}-slot bracket${poShownOnTv() && !tvHere ? ` · <span style="color:var(--orange)">TV is showing ${escapeHtml(bucketLabel(tv.bucket))}</span>` : ''}</div>
+    <div class="po-wrap"><div class="po-bracket">${half('left')}
+      <div class="po-center"><div class="po-final-title">Final</div><div class="po-colhead" style="margin-bottom:8px"><small>Best of ${st.bestOf[nR - 1]}</small></div>
+        <div class="po-sw">${poCard(st, b, nR - 1, 0, true)}</div>
+        <div class="po-champ"><h3>🏆 Champion</h3><div class="po-champbox ${champ ? '' : 'empty'}">${champ ? escapeHtml(champ) : 'TBD'}</div></div></div>
+      ${half('right')}</div></div>
+    ${anyStarted ? '' : `<div class="helper" style="margin-top:14px;">Click <b>+ Assign</b> on a first-round slot to pick ${poPerSide(b) === 2 ? (b.mode === 'fixed' ? 'a pair' : '2 players') : (b.mode === 'team' ? 'a team' : 'a player')} from this category, or set it as a BYE. When both sides are filled, <b>Generate</b> puts the game in Queue &amp; Courts. When the game ends, the winner moves to the next round automatically.</div>`}`;
+  document.getElementById('poBucket').onchange = e => { poBucketSel = e.target.value; localStorage.setItem('pkl-po-bucket', poBucketSel); renderPlayoffs(); };
+  document.querySelectorAll('#poSize button').forEach(btn => btn.onclick = () => poSetSize(b.key, Number(btn.dataset.n)));
+  document.querySelectorAll('#poBo select').forEach(s => s.onchange = () => poSetBestOf(b.key, Number(s.dataset.r), Number(s.value)));
+  document.getElementById('poTv').onclick = () => poToggleTv(b.key);
+  document.getElementById('poReset').onclick = () => poReset(b.key);
+}
+function poNames(s){ return s && s.players ? s.players.map(p => p.name).join(' & ') : ''; }
+function poCard(st, b, r, i, isFinal){
+  const key = r + '-' + i, m = st.matches[key], bo = st.bestOf[r], q = poQueued(m);
+  const ready = m.a && m.b && !m.a.bye && !m.b.bye, editable = r === 0 && !poStarted(m) && !(m.winner && !m.bye);
+  let badge;
+  if (m.bye && m.winner) badge = '<span class="po-badge bye">BYE</span>';
+  else if (m.winner) badge = '<span class="po-badge done">Done</span>';
+  else if (q) badge = q.status === 'waiting' || q.status === 'onhold' ? `<span class="po-badge queue">${q.status === 'onhold' ? 'On hold' : 'In queue'}</span>` : `<span class="po-badge play">Court ${q.court}</span>`;
+  else if (ready) badge = '<span class="po-badge ready">Ready</span>';
+  else badge = '<span class="po-badge wait">Waiting</span>';
+  const ppl = s => s.players.map((p, x) => `<span class="${x ? 'p2' : ''}">${escapeHtml(p.name)}</span>`).join('');
+  const side = k => {
+    const s = m[k], cls = m.winner ? (m.winner === k ? 'win' : 'lose') : '';
+    let inner;
+    if (editable) inner = s ? `<button class="po-assign filled" onclick="poOpenPick('${b.key}',${i},'${k}')" title="Change">${s.bye ? '<i class="po-bye">BYE</i>' : ppl(s)}</button>`
+      : `<button class="po-assign" onclick="poOpenPick('${b.key}',${i},'${k}')">+ Assign ${poPerSide(b) === 2 ? (b.mode === 'fixed' ? 'pair' : '2 players') : (b.mode === 'team' ? 'team' : 'player')}</button>`;
+    else if (!s) inner = `<span>Winner of ${r ? poCode(st.size, r - 1, i * 2 + (k === 'b' ? 1 : 0)) : '—'}</span>`;
+    else inner = s.bye ? '<i class="po-bye">BYE</i>' : ppl(s);
+    const sc = (m.games || []).map(g => { const me = k === 'a' ? g.s1 : g.s2, op = k === 'a' ? g.s2 : g.s1; return `<span class="${me > op ? 'w' : ''}">${me}</span>`; }).join('');
+    return `<div class="po-side ${s ? '' : 'empty'} ${m.bye ? '' : cls}"><span class="po-names">${inner}</span><span class="po-score">${sc}</span></div>`;
+  };
+  let foot;
+  const gNo = (m.games || []).length + 1, wa = poWins(m, 'a'), wb = poWins(m, 'b');
+  if (m.bye && m.winner) foot = `<span class="po-info">Moves on (BYE)</span>`;
+  else if (m.winner) foot = `<span class="po-info">${bo > 1 ? `Won ${Math.max(wa, wb)}–${Math.min(wa, wb)}` : 'Final score'}</span><button class="po-link" onclick="poUndo('${b.key}','${key}')" title="Take this result back">Undo</button>`;
+  else if (q) foot = `<span class="po-info">${bo > 1 ? `G${gNo} · ` : ''}${q.matchId} ${q.status === 'waiting' || q.status === 'onhold' ? 'in Queue' : 'on Court ' + q.court}</span>`;
+  else if (ready) foot = `<span class="po-info">${bo > 1 ? `Series ${wa}–${wb}` : 'Best of 1'}</span><button class="btn btn-primary po-gen" onclick="poGenerate('${b.key}','${key}')">▶ Generate ${bo > 1 ? 'G' + gNo : 'match'}</button>`;
+  else foot = `<span class="po-info">${r === 0 ? 'Assign both sides' : 'Waiting for winners'}</span>`;
+  return `<div class="po-match ${isFinal ? 'final' : ''}"><div class="po-mhead"><span>${poCode(st.size, r, i)}${bo > 1 ? ' · Bo' + bo : ''}</span>${badge}</div>${side('a')}${side('b')}<div class="po-mfoot">${foot}</div></div>`;
+}
+
+async function poSetSize(bk, n){
+  const cur = poSaved(bk);
+  if (cur && cur.size === n) return;
+  if (cur && Object.values(cur.matches).some(m => m.a || m.b)){
+    if (Object.values(cur.matches).some(poStarted)) { showToast('This bracket has games already. Reset it first to change the size.', true); return; }
+    if (!confirm(`Change to a ${n}-slot bracket? The players assigned now will be cleared.`)) return;
+  }
+  poDraftSize = n;
+  if (cur) { try { await poSave(poBlank(bk, n)); } catch (e) { showToast('Could not save: ' + e.message, true); } }
+  else renderPlayoffs();
+}
+async function poSetBestOf(bk, r, v){
+  const st = poClone(poState(bk));
+  st.bestOf[r] = v;
+  try { await poSave(st); } catch (e) { showToast('Could not save: ' + e.message, true); }
+}
+async function poReset(bk){
+  const cur = poSaved(bk); if (!cur) return;
+  if (Object.values(cur.matches).some(m => poQueued(m))) { showToast('A game from this bracket is still in Queue & Courts. Finish or delete it first.', true); return; }
+  if (!confirm(`Reset the ${bucketLabel(bk)} bracket? All slots and results in it will be cleared. Match logs are kept.`)) return;
+  try { await poRef(bk).delete(); poDraftSize = cur.size; showToast('Bracket reset.'); } catch (e) { showToast('Could not reset: ' + e.message, true); }
+}
+async function poUndo(bk, key){
+  const st = poClone(poState(bk)), [r, i] = key.split('-').map(Number);
+  if (!poUnwind(st, r, i)) { showToast("Can't undo: the next-round match has already started.", true); return; }
+  if (!confirm('Take this result back? The scores stay in the Logs, but the bracket will treat this match as not played.')) return;
+  try { await poSave(st); } catch (e) { showToast('Could not save: ' + e.message, true); }
+}
+
+/* ---- assign a first-round slot ---- */
+function poPickables(b){
+  if (b.mode === 'fixed'){
+    const by = {}; participants.filter(p => p.bucket === b.key && p.pairId).forEach(p => (by[p.pairId] = by[p.pairId] || []).push(p));
+    return Object.values(by).filter(a => a.length === 2).map(a => ({ id: a.map(p => p.id).join('|'), people: a }))
+      .sort((x, y) => x.people[0].name.localeCompare(y.people[0].name));
+  }
+  return participants.filter(p => p.bucket === b.key).sort((x, y) => x.name.localeCompare(y.name, undefined, { numeric:true })).map(p => ({ id: p.id, people: [p] }));
+}
+/* leaderboard rank for the picker: "A1 - 3" = 1st in Pool A, 3rd overall; "3" when the category has no pools */
+function poPoolShort(name){ const m = String(name || '').trim().match(/^pool\s+(.+)$/i); return m ? m[1] : String(name || '').trim(); }
+function poRanks(b){
+  const sid = sessionState.currentSessionId, all = buildLeaderboard(sid, false)[b.key] || [];
+  const pooled = bucketHasPools(b.key), byPool = pooled ? buildLeaderboard(sid, true) : {};
+  const keyOf = people => people.map(p => refKeyFor(snapshotArr([p])[0])).sort().join('+');
+  return x => {
+    const k = b.mode === 'fixed' ? keyOf(x.people) : keyOf([x.people[0]]);
+    const ov = all.findIndex(e => e.key === k);
+    const overall = ov >= 0 ? all[ov].rank : null;
+    let pool = '';
+    const pid = x.people[0].pool;
+    if (pooled && pid) {
+      const q = bucketPools(b.key).find(z => z.id === pid), rows = byPool[b.key + '|' + pid] || [], e = rows.find(r => r.key === k);
+      if (q && e) pool = poPoolShort(q.name) + e.rank;
+    }
+    return { overall, pool, text: overall == null ? 'No games yet' : (pooled && pool ? `${pool} - ${overall}` : String(overall)) };
+  };
+}
+function poOpenPick(bk, i, k){
+  const b = BUCKETS.find(x => x.key === bk), st = poState(bk), s = st.matches['0-' + i][k];
+  poPick = { bk, i, k }; poPickSel = s && s.players ? s.players.map(p => p.participantId) : [];
+  document.getElementById('poPickTitle').textContent = `Assign · ${poCode(st.size, 0, i)} ${k === 'a' ? 'top' : 'bottom'}`;
+  document.getElementById('poPickSub').textContent = b.mode === 'fixed' ? 'Pick one pair.' : poPerSide(b) === 2 ? 'Pick 2 players. They play as one team in this bracket.' : (b.mode === 'team' ? 'Pick one team.' : 'Pick one player.');
+  document.getElementById('poPickSub').textContent += bucketHasPools(bk) ? ' Sorted by Leaderboard rank, shown as pool - overall (A1 - 3 = 1st in Pool A, 3rd overall).' : ' Sorted by Leaderboard rank.';
+  document.getElementById('poPickSearch').value = '';
+  document.getElementById('errPoPick').textContent = '';
+  poDrawPick();
+  document.getElementById('poPickOverlay').classList.add('show');
+  setTimeout(() => document.getElementById('poPickSearch').focus(), 50);
+}
+function poDrawPick(){
+  const b = BUCKETS.find(x => x.key === poPick.bk), st = poState(poPick.bk), q = document.getElementById('poPickSearch').value.trim().toLowerCase();
+  const used = new Map();
+  Object.entries(st.matches).forEach(([key, m]) => { if (!key.startsWith('0-')) return; ['a','b'].forEach(k => {
+    if (key === '0-' + poPick.i && k === poPick.k) return;
+    (m[k] && m[k].players || []).forEach(p => used.set(p.participantId, poCode(st.size, 0, Number(key.split('-')[1]))));
+  }); });
+  const multi = b.mode !== 'fixed' && poPerSide(b) === 2;
+  const rankOf = poRanks(b);
+  const rows = poPickables(b).map(x => ({ ...x, rk: rankOf(x) })).sort((a, c) => (a.rk.overall == null) - (c.rk.overall == null) || (a.rk.overall || 0) - (c.rk.overall || 0) || a.people[0].name.localeCompare(c.people[0].name))
+    .filter(x => x.people.map(p => p.name).join(' ').toLowerCase().includes(q)).map(x => {
+    const ids = x.people.map(p => p.id), inUse = ids.map(id => used.get(id)).find(Boolean);
+    const on = b.mode === 'fixed' ? ids.every(id => poPickSel.includes(id)) : poPickSel.includes(x.id);
+    const dupr = x.rk.overall == null ? '<span style="opacity:.6">No games yet</span>' : `Rank ${x.rk.text}`;
+    return `<label class="po-pitem ${inUse ? 'used' : ''}"><input type="${multi ? 'checkbox' : 'radio'}" name="poPick" ${on ? 'checked' : ''} ${inUse ? 'disabled' : ''} data-id="${x.id}">
+      <span>${escapeHtml(x.people.map(p => p.name).join(' & '))}</span><span class="po-dupr" title="${bucketHasPools(b.key) ? 'Pool rank - overall rank (Leaderboard)' : 'Overall rank (Leaderboard)'}">${inUse ? 'In ' + inUse : dupr}</span></label>`;
+  }).join('');
+  document.getElementById('poPickList').innerHTML = rows || `<div class="helper" style="padding:14px 4px;">${b.mode === 'fixed' ? 'No pairs in this category yet. Use “Pair players” in Participants.' : 'Nobody in this category matches.'}</div>`;
+  document.querySelectorAll('#poPickList input').forEach(inp => inp.onchange = () => {
+    const id = inp.dataset.id;
+    if (b.mode === 'fixed') poPickSel = id.split('|');
+    else if (!multi) poPickSel = [id];
+    else { poPickSel = poPickSel.filter(x => x !== id); if (inp.checked) poPickSel.push(id); if (poPickSel.length > 2) poPickSel.shift(); poDrawPick(); }
+  });
+}
+async function poWriteSlot(slot){
+  const { bk, i, k } = poPick, st = poClone(poState(bk)), m = st.matches['0-' + i];
+  if (poStarted(m)) { showToast('This match has started. Its players can no longer be changed.', true); return false; }
+  if (m.winner && !poUnwind(st, 0, i)) { showToast("Can't change: the next-round match has already started.", true); return false; }
+  m[k] = slot; poAutoBye(st, 0, i);
+  try { await poSave(st); return true; } catch (e) { showToast('Could not save: ' + e.message, true); return false; }
+}
+document.getElementById('poPickSearch').addEventListener('input', poDrawPick);
+document.getElementById('btnPoPickCancel').addEventListener('click', () => document.getElementById('poPickOverlay').classList.remove('show'));
+document.getElementById('btnPoPickBye').addEventListener('click', async () => { if (await poWriteSlot({ bye:true })) document.getElementById('poPickOverlay').classList.remove('show'); });
+document.getElementById('btnPoPickClear').addEventListener('click', async () => { if (await poWriteSlot(null)) document.getElementById('poPickOverlay').classList.remove('show'); });
+document.getElementById('btnPoPickSave').addEventListener('click', async () => {
+  const b = BUCKETS.find(x => x.key === poPick.bk), need = poPerSide(b);
+  const people = poPickSel.map(id => participants.find(p => p.id === id)).filter(Boolean);
+  if (people.length !== need) { document.getElementById('errPoPick').textContent = need === 2 ? (b.mode === 'fixed' ? 'Pick a pair.' : 'Pick 2 players.') : 'Pick one.'; return; }
+  if (await poWriteSlot({ players: snapshotArr(people) })) document.getElementById('poPickOverlay').classList.remove('show');
+});
+
+/* ---- generate one game into Queue & Courts ---- */
+async function poGenerate(bk, key){
+  const st = poClone(poState(bk)), m = st.matches[key], [r, i] = key.split('-').map(Number);
+  if (poQueued(m)) return;
+  const live = s => s.players.map(p => participants.find(x => x.id === p.participantId));
+  const t1 = live(m.a), t2 = live(m.b);
+  if ([...t1, ...t2].some(x => !x)) { showToast('A player in this match is no longer in the category. Change the slot first.', true); return; }
+  const bo = st.bestOf[r], game = (m.games || []).length + 1;
+  const playoff = { bucket: bk, key, code: poCode(st.size, r, i), round: PO_ROUNDS[st.size][r], label: poLabel(st.size, r, i), game, bestOf: bo, seriesA: poWins(m, 'a'), seriesB: poWins(m, 'b') };   // series before this game (for the OBS bug)
+  try {
+    commitMatchToQueue(bk, t1, t2, null, {
+      extra: { playoff },
+      also: (batch, ref) => { m.queueDocId = ref.id; st.updatedAt = Date.now(); batch.set(poRef(bk), st); }
+    });
+    showToast(`${playoff.label}${bo > 1 ? ' · Game ' + game : ''} added to Queue & Courts.`);
+  } catch (e) { showToast(e.message, true); }
+}
+
+/* ---- called by finishMatch(): record the game and move the winner on ---- */
+async function poRecordResult(m, s1, s2){
+  const P = m.playoff, ref = poRef(P.bucket);
+  return db.runTransaction(async tx => {
+    const d = await tx.get(ref);
+    if (!d.exists) return null;
+    const st = d.data(), pm = st.matches && st.matches[P.key];
+    if (!pm || !PO_ROUNDS[st.size]) return null;
+    if ((pm.games || []).some(g => g.matchId === m.matchId)) return null;   // already recorded
+    if (pm.winner) return null;
+    const [r, i] = P.key.split('-').map(Number), names = PO_ROUNDS[st.size], last = names.length - 1;
+    pm.games = [...(pm.games || []), { s1, s2, matchId: m.matchId }];
+    pm.queueDocId = null;
+    const need = poNeed(st, r), wa = poWins(pm, 'a'), wb = poWins(pm, 'b');
+    const info = { label: poLabel(st.size, r, i), code: poCode(st.size, r, i), round: names[r], game: pm.games.length, bestOf: st.bestOf[r] || 1, seriesA: wa, seriesB: wb, decided: false, champion: false, nextRound: '' };
+    if (wa >= need || wb >= need){
+      pm.winner = wa >= need ? 'a' : 'b';
+      poAdvance(st, r, i);
+      info.decided = true; info.champion = r === last; info.nextRound = r < last ? names[r + 1] : '';
+      info.games = pm.games.map(g => ({ s1: g.s1, s2: g.s2 }));
+    }
+    st.updatedAt = Date.now();
+    tx.set(ref, st);
+    return info;
+  });
+}
+
+/* ---- TV: the display can't read pkl-playoffs, so the admin publishes the shown bracket (names only) ---- */
+function poTvPayload(bk){
+  const st = poState(bk), matches = {};
+  Object.entries(st.matches).forEach(([key, m]) => {
+    const s = x => !x ? null : (x.bye ? 'BYE' : x.players.map(p => p.name));
+    matches[key] = { a: s(m.a), b: s(m.b), games: (m.games || []).map(g => ({ s1: g.s1, s2: g.s2 })), winner: m.winner || null, bye: !!m.bye };
+  });
+  return { show: true, bucket: bk, bucketName: bucketLabel(bk), size: st.size, bestOf: st.bestOf, matches };
+}
+/* update() replaces the whole map, so a smaller bracket never keeps stale keys */
+function poTvWrite(val){ return displayRef.update({ playoffs: val }).catch(() => displayRef.set({ playoffs: val }, { merge:true })); }
+function poStable(o){ return Array.isArray(o) ? '[' + o.map(poStable).join(',') + ']' : (o && typeof o === 'object') ? '{' + Object.keys(o).filter(k => k !== 'updatedAt').sort().map(k => JSON.stringify(k) + ':' + poStable(o[k])).join(',') + '}' : JSON.stringify(o); }
+async function poToggleTv(bk){
+  const tv = displaySettings.playoffs || {}, hide = poShownOnTv() && tv.bucket === bk;
+  try {
+    await poTvWrite(hide ? { show:false, bucket: bk, updatedAt: Date.now() } : { ...poTvPayload(bk), updatedAt: Date.now() });
+    showToast(hide ? 'Bracket hidden on the TV.' : 'Bracket is on the TV.');
+  } catch (e) { showToast('Could not update the TV: ' + e.message, true); }
+}
+function schedulePlayoffTvSync(){
+  clearTimeout(poTvTimer);
+  poTvTimer = setTimeout(async () => {
+    if (!displayLoaded || !poLoaded || !poShownOnTv()) return;
+    const have = displaySettings.playoffs, want = poTvPayload(have.bucket);
+    if (poStable(have) === poStable(want)) return;
+    try { await poTvWrite({ ...want, updatedAt: Date.now() }); } catch (e) { /* best effort */ }
+  }, 700);
+}
+/* small tag on court cards and queue rows */
+function playoffTagHtml(m){ const p = m && m.playoff; return p ? ` <span class="po-tag">🏆 ${escapeHtml(p.label)}${p.bestOf > 1 ? ' · G' + p.game : ''}</span>` : ''; }
 
 /* ================= LOGS ================= */
 function renderSessionFilterOptions(){
@@ -4905,7 +5338,7 @@ function buildLeaderboard(sessionId, byPool){
     const fx = (BUCKETS.find(b => b.key === l.bucket) || {}).mode === 'fixed';
     const add = (team, pf, pa, won) => (fx ? [team] : team.map(p => [p])).forEach(grp => {
       const k = grp.map(refKeyFor).sort().join('+'), nm = grp.map(p => p.name).join(' & ');
-      const e = map[k] || (map[k] = { name:nm, gp:0, w:0, l:0, pf:0, pa:0 });
+      const e = map[k] || (map[k] = { key:k, name:nm, gp:0, w:0, l:0, pf:0, pa:0 });
       e.name = nm; e.gp++; if (won) e.w++; else e.l++; e.pf += pf; e.pa += pa;
     });
     add(l.team1, s1, s2, l.winner === 'team1');
