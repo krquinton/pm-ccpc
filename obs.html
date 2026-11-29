@@ -55,12 +55,21 @@ body.green .win .b{background:#0f1410}
 .win .n{flex:1;min-width:0;padding:0 22px;font:700 38px Oswald,sans-serif;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .win .n small{display:block;font:600 16px Inter,sans-serif;color:#9fb09a;letter-spacing:.04em;text-transform:none}
 .win .s{font:700 64px Oswald,sans-serif;padding:0 28px;white-space:nowrap}
+/* playoff badge: a gold tab on top of the header (playoff games only) */
+.top{position:relative}
+.po{position:absolute;right:20px;bottom:100%;display:flex;align-items:stretch;border-radius:10px 10px 0 0;overflow:hidden;white-space:nowrap}
+.po:empty{display:none}
+.po .r{background:#ffc43d;color:#1d1600;font:700 22px Oswald,sans-serif;letter-spacing:.1em;padding:5px 12px 4px;text-transform:uppercase}
+.po .g{display:flex;align-items:center;gap:10px;padding:0 12px;font:700 17px Oswald,sans-serif;letter-spacing:.1em;color:#ffe199;background:#2a2210}
+.po .g i{font-style:normal;color:#9fb09a}
+.po .g .ss{font-size:21px;letter-spacing:.04em;background:#0f1410;border-radius:6px;padding:1px 8px}
+.po .g .sa{color:var(--a)} .po .g .sb{color:var(--b)}
 #st{position:fixed;left:10px;top:8px;font:600 13px Inter,sans-serif;color:#ff8a8a;background:rgba(0,0,0,.6);padding:4px 10px;border-radius:8px;display:none}
 </style>
 </head>
 <body>
 <div class="box hide" id="bug">
-  <div class="top"><img class="lg" id="lg" alt="" hidden><div class="t"><b id="title"></b><small id="sub"></small></div><div class="clk" id="clk"></div><div class="call" id="call"></div></div>
+  <div class="top"><img class="lg" id="lg" alt="" hidden><div class="t"><b id="title"></b><small id="sub"></small></div><div class="clk" id="clk"></div><div class="call" id="call"></div><div class="po" id="po"></div></div>
   <div class="row" id="rowA"><div class="bar"></div><div class="nm" id="nA"></div><span class="tag" id="tagA"></span><div class="srv" id="sA"></div><div class="sc" id="cA"></div></div>
   <div class="row" id="rowB"><div class="bar"></div><div class="nm" id="nB"></div><span class="tag" id="tagB"></span><div class="srv" id="sB"></div><div class="sc" id="cB"></div></div>
   <div class="line" id="line"></div>
@@ -136,6 +145,10 @@ function paint(){
   if (!match || winTimer) { bug.classList.add('hide'); return; }
   $('sub').textContent = ['Court ' + COURT, buckets[match.bucket] || ''].filter(Boolean).join(' · ');
   $('nA').textContent = names(match.team1); $('nB').textContent = names(match.team2);
+  /* playoff game: gold tab with the round, and for a Best of 3/5 the game number and series score (top team – bottom team) */
+  const po = match.playoff;
+  $('po').innerHTML = !po ? '' : `<span class="r">🏆 ${esc(po.label || po.round || 'Playoffs')}</span>${po.bestOf > 1
+    ? `<span class="g">GAME ${Number(po.game) || 1} OF ${po.bestOf}<i>·</i><span class="ss"><span class="sa">${Number(po.seriesA) || 0}</span>–<span class="sb">${Number(po.seriesB) || 0}</span></span></span>` : ''}`;
   const u = liveFor(match), mob = ds.mobile || {}, scoring = !!(u && u.started && mob.enabled && match.status === 'playing');
   bug.classList.toggle('noscore', !scoring);
   if (scoring) {
